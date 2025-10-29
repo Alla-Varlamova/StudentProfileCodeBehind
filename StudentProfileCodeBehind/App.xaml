@@ -1,0 +1,9 @@
+﻿<Application x:Class="StudentProfileCodeBehind.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:StudentProfileCodeBehind"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <local:Student x:Key="YourViewModel"/>
+    </Application.Resources>
+</Application>

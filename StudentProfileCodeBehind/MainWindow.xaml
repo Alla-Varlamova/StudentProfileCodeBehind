@@ -1,0 +1,192 @@
+﻿<Window x:Class="StudentProfileCodeBehind.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StudentProfileCodeBehind"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="520" Width="800">
+
+    <Window.Resources>
+        <local:GenderToBoolConverter x:Key="GenderConverter" />
+        <local:ProgressSumConverter x:Key="ProgressSumConverter" />
+    </Window.Resources>
+
+    <!--Главный контейнер-->
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!--Заголовок-->
+        <TextBlock HorizontalAlignment="Center" TextWrapping="Wrap" 
+                   Margin="0,10,0,10"
+                   Text="Профиль студента" VerticalAlignment="Top" 
+                   FontSize="20" FontWeight="Bold" TextAlignment="Center"/>
+
+        <!--Основное содержание-->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <!--Левая колонка с формами-->
+            <StackPanel Margin="0,10,0,0">
+                <!--Личная информация-->
+                <GroupBox Height="160" 
+                          Header="Личная информация"
+                          Margin="5,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="49*"/>
+                            <ColumnDefinition Width="180*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Label x:Name="lbFirstName" Content="Имя: "/>
+                            <Label x:Name="lbLastName" Content="Фамилия: "/>
+                            <Label x:Name="lbAge" Content="Возраст: "/>
+                            <Label x:Name="lbGender" Content="Пол: "/>
+                            <Label x:Name="lbDateBirthday" Content="Дата рождения" FontSize="10" Margin="0,2,0,41"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBox x:Name="txtFirstName" 
+                                     Text="{Binding CurrentStudent.FirstName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     Width="280" Height="23" Margin="0,2,0,5"/>
+                            <TextBox x:Name="txtLastName" 
+                                     Text="{Binding CurrentStudent.LastName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     Width="280" Height="23" Margin="0,0,0,5"/>
+                            <TextBox x:Name="txtAge" 
+                                     Text="{Binding CurrentStudent.Age, Mode=OneWay}" IsReadOnly="True"
+                                     Width="280" Height="23" Margin="0,0,0,5"/>
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="rbMale" 
+                                             IsChecked="{Binding CurrentStudent.Gender, 
+                                                Converter={StaticResource GenderConverter},
+                                                ConverterParameter=Мужской}"
+                                             Content="Мужской" Margin="0,0,20,0"/>
+                                <RadioButton x:Name="rbFemale"
+                                             IsChecked="{Binding CurrentStudent.Gender, 
+                                                Converter={StaticResource GenderConverter},
+                                                ConverterParameter=Женский}"
+                                             Content="Женский" Margin="0,0,20,0"/>
+                            </StackPanel>
+                            <DatePicker x:Name="dpDateBirthday" 
+                                        SelectedDate="{Binding CurrentStudent.DateOfBirth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        Margin="0,5,0,5" Width="280" 
+                            DisplayDateStart="1900-01-01" DisplayDateEnd="{x:Static sys:DateTime.Today}"/>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+                <!--Контакты-->
+                <GroupBox Height="73" Header="Контакты" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="49*"/>
+                            <ColumnDefinition Width="180*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Label x:Name="lbEmail" Content="Email"/>
+                            <Label x:Name="lbPhone" Content="Телефон"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBox x:Name="txtEmail" 
+                                     Text="{Binding CurrentStudent.Email, UpdateSourceTrigger=PropertyChanged}"
+                                     Width="280" Height="21" Margin="0,1,0,5"/>
+                            <TextBox x:Name="txtPhone"
+                                     Text="{Binding CurrentStudent.Phone, UpdateSourceTrigger=PropertyChanged}"
+                                     Width="280" Height="21" Margin="0,1,0,5"/>
+                        </StackPanel>
+
+                    </Grid>
+                </GroupBox>
+                <!--Обучение-->
+                <GroupBox Height="100" Header="Обучение" Margin="5,0,0,5">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="49*"/>
+                            <ColumnDefinition Width="180*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Label x:Name="lbCourse" Content="Курс"/>
+                            <Label x:Name="lbSpecialization" Content="Направление" FontSize="11"/>
+                            <Label x:Name="lbGrade" Content="Успеваемость" FontSize="11"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Width="289">
+                            <ComboBox x:Name="cmbCourse"
+                                      SelectedValue="{Binding CurrentStudent.Course, UpdateSourceTrigger=PropertyChanged}"
+                                      Width="280" Margin="0,1,0,5" >
+                                <ComboBoxItem Content="1"/>
+                                <ComboBoxItem Content="2"/>
+                                <ComboBoxItem Content="3"/>
+                                <ComboBoxItem Content="4"/>
+                            </ComboBox>
+                            <ComboBox x:Name="cmbSpecialization" 
+                                      SelectedValue="{Binding CurrentStudent.Specialization, UpdateSourceTrigger=PropertyChanged}"
+                                      Width="280" Margin="0,1,0,5" >
+                                <ComboBoxItem Content="Программирование"/>
+                                <ComboBoxItem Content="Дизайн"/>
+                                <ComboBoxItem Content="Сети"/>
+                            </ComboBox>
+                            <StackPanel Grid.Column="1" Width="289" Orientation="Horizontal">
+                                <Slider x:Name="sliderGrade" ValueChanged="Slider_ValueChanged" HorizontalAlignment="Left"
+                                        Value="{Binding CurrentStudent.Grade, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                        IsSnapToTickEnabled="True" TickFrequency="1" 
+                                        Margin="10,0,0,0" Width="120" Maximum="100"/>
+                                <TextBlock x:Name="txtGradeDisplay" TextWrapping="Wrap" Text="TextBlock"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+            </StackPanel>
+            <!--Правая колонка с фото-->
+            <StackPanel Grid.Column="1">
+                <GroupBox Height="274">
+                    <StackPanel Grid.Column="1">
+                        <Border BorderBrush="Black" BorderThickness="1" Height="198" Margin="0,19,10,12">
+                            <Image Name="imgPhoto" 
+                                   Source="{Binding CurrentStudent.PhotoPath}"
+                                   Stretch="Uniform"/>
+                        </Border>
+
+                        <Button x:Name="btnLoadPhoto" Content="Загрузить фото" Click="BtnLoadPhoto_Click" Width="200"/>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Height="89" VerticalContentAlignment="Bottom">
+                    <ProgressBar x:Name="progressBar" 
+                                 Minimum="0" Maximum="100" Height="15" Width="368" Margin="2,0,0,0">
+                        <ProgressBar.Value>
+                            <MultiBinding Converter="{StaticResource ProgressSumConverter}">
+                                <Binding Path="CurrentStudent.FirstName" />
+                                <Binding Path="CurrentStudent.LastName" />
+                                <Binding Path="CurrentStudent.DateOfBirth" />
+                                <Binding Path="CurrentStudent.Gender" />
+                                <Binding Path="CurrentStudent.Email" />
+                                <Binding Path="CurrentStudent.Phone" />
+                                <Binding Path="CurrentStudent.Course" />
+                                <Binding Path="CurrentStudent.Specialization" />
+                                <Binding Path="CurrentStudent.Grade" />
+                                <Binding Path="CurrentStudent.PhotoPath" />
+                            </MultiBinding>
+                        </ProgressBar.Value>
+                    </ProgressBar>
+                </GroupBox>
+
+            </StackPanel>
+        </Grid>
+        <!--Кнопки действий-->
+        <Button x:Name="btrClear" Content="Очистить" HorizontalAlignment="Left" 
+                Height="30" Margin="40,20,0,0" Grid.Row="2" VerticalAlignment="Center" Width="90" 
+                Click="BtrClear_Click"/>
+        <Button x:Name="btnExport" Content="Экспорт" 
+                Height="30" Margin="0,20,40,0" Grid.Row="2" VerticalAlignment="Top" Width="90" HorizontalAlignment="Center" 
+                Click="BtrExport_Click"/>
+        <Button x:Name="btnSave" Content="Сохранить" 
+                Height="30" Margin="0,20,40,0" Grid.Row="2" VerticalAlignment="Top" Width="90" HorizontalAlignment="Right" 
+                Click="BtnSave_Click"/>
+    </Grid>
+</Window>
+
+    
